@@ -1,0 +1,135 @@
+/* Păstrăm marginea de 100px pentru headerul tău fix */
+.main {
+    margin-top: 100px;
+    display: block;
+    width: 100%;
+}
+
+.contact-vrajeala-container {
+    width: 110%;
+    min-height: 80vh;
+    /* Folosim o altă imagine montană pentru diversitate */
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    padding-top: 350px !important; 
+    padding-bottom: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.contact-content-box {
+    width: 90%;
+    max-width: 1100px;
+    background-color: #ffffff;
+    padding: 60px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    margin-top: -150px !important; /* Suprapunerea ta preferată */
+    position: relative;
+    z-index: 10;
+}
+
+.contact-info {
+    width: 100%;
+}
+
+.sub-vrajeala {
+    font-size: 1.1rem;
+    margin: 15px 0 30px 0;
+    color: #555;
+}
+
+.info-items .item {
+    margin-bottom: 25px;
+}
+
+.info-items strong {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: rgb(154, 68, 68);
+}
+
+.contact-form-side {
+    width: 100%;
+}
+
+/* Stiluri Formular */
+#contact-form input, 
+#contact-form select, 
+#contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Playfair Display';
+    outline: none;
+    transition: 0.3s;
+}
+
+#contact-form input:focus, 
+#contact-form textarea:focus {
+    border-color: rgb(154, 68, 68);
+}
+
+/* Responsive pe desktop */
+@media only screen and (min-width: 992px) {
+    .contact-content-box {
+        flex-direction: row;
+        align-items: flex-start;
+        margin-top: -200px !important;
+    }
+
+    .contact-info {
+        text-align: left !important; 
+        padding-right: 50px !important;
+    }
+
+  .contact-info .titlu {
+        display: block !important;
+        text-align: right !important; /* Îl împinge în dreapta coloanei lui */
+        width: 100% !important;
+        padding-right: 20px; /* Un pic de distanță față de centru */
+        margin-bottom: 20px;
+    }
+
+    /* Restul elementelor rămân la stânga implicit, dar le putem forța aici dacă e nevoie */
+    .sub-vrajeala, .info-items {
+        text-align: left !important;
+    }
+ 
+}
+.shop-footer-fix {
+    /* Il facem sa pluteasca peste tot */
+    position: fixed !important;
+    
+    /* COORDONATE: Aici il "plimbi" */
+    bottom: 20px !important;   /* Distanta de jos */
+    left: 20px !important;     /* Distanta din stanga */
+    
+    /* STRATUL: Il punem deasupra tuturor produselor */
+    z-index: 999999 !important; 
+    
+    /* Aspect text */
+    background: rgb(209, 209, 209) !important;
+    pointer-events: none; /* Te lasa sa dai click pe produsele de sub el */
+}
+
+.shop-footer-fix p {
+    margin: 0 !important;
+    font-family: 'Arial', sans-serif;
+    font-size: 23px !important;
+    color: #333 !important;
+    letter-spacing: 1px;
+    white-space: nowrap; /* Sa nu se rupa textul pe doua randuri */
+}

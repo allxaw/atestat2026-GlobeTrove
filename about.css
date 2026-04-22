@@ -1,0 +1,156 @@
+/* Stiluri pentru Suprapunerea Fancy cu Poza Ghizi pe pagina About */
+
+.main {
+    margin-top: 100px; /* Înălțimea headerului */
+    display: block;
+    width: 100%;
+}
+
+/* Sectiunea mare cu imaginea de fundal (cortul la apus) */
+.about-vrajeala-container {
+    width: 100%;
+    min-height: 70vh;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('fundalfundal.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    /* SPAȚIUL DE SIGURANȚĂ: adăugăm padding sus ca să "împingem" poza mai jos de header */
+    padding-top: 250px; 
+    padding-bottom: 150px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aliniem chenarul la începutul padding-ului */
+}
+
+/* Cutia albă care plutește și se suprapune */
+.about-content-box {
+    width: 90%;
+    max-width: 1100px;
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    /* SUPRAPUNEREA: Îl ridicăm cu o margine negativă */
+    /* Această valoare trebuie să fie mai mică decât padding-ul de sus al containerului */
+    margin-top: -100px; 
+    
+    position: relative;
+    z-index: 10;
+}
+/* Stiluri pentru Poza cu Ghizii din interiorul cutiei */
+.about-ghizi-img {
+    width: 100%;
+}
+
+.about-ghizi-img img {
+    width: 100%;
+    
+    border-radius: 10px;
+}
+
+/* Stiluri pentru Textul din interiorul cutiei */
+.about-text-content {
+    width: 100%;
+}
+
+
+.about-vrajeala-container {
+    width: 100%;
+    min-height: 60vh;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('images/fundalfundal.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding-top: 250px;
+    padding-bottom: 100px; 
+}
+
+/* 3. Chenarul alb care plutește */
+.about-content-box {
+    width: 90%;
+    max-width: 1100px;
+    background-color: #ffffff;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+   margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: -150px; 
+    position: relative;
+    z-index: 10;
+}
+
+/* 4. Corecție pentru ecrane mari (Media Query) */
+@media only screen and (min-width: 992px) {
+    .main {
+        padding-top: 200px; /* Mai mult spațiu pe desktop pentru a permite marginea negativă mare */
+    }
+
+    .about-content-box {
+        flex-direction: row;
+        align-items: center;
+        gap: 50px;
+        margin-top: -250px; /* Ridicăm chenarul peste poză, dar acum are loc datorită padding-ului din .main */
+    }
+    .about-vrajeala-container {
+        padding-top: 350px; 
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 5%;
+    }
+    .about-content-box {
+        flex-direction: row; 
+        align-items: center;
+        gap: 50px;
+        margin-top: -200px; 
+        
+    }
+
+    .about-ghizi-img {
+        width: 45%; 
+    }
+
+    .about-text-content {
+        width: 50%; 
+    }
+}
+.shop-footer-fix {
+    /* Il facem sa pluteasca peste tot */
+    position: fixed !important;
+    
+    /* COORDONATE: Aici il "plimbi" */
+    bottom: 20px !important;   /* Distanta de jos */
+    left: 20px !important;     /* Distanta din stanga */
+    
+    /* STRATUL: Il punem deasupra tuturor produselor */
+    z-index: 999999 !important; 
+    
+    /* Aspect text */
+    background: rgb(209, 209, 209) !important;
+    pointer-events: none; /* Te lasa sa dai click pe produsele de sub el */
+}
+
+.shop-footer-fix p {
+    margin: 0 !important;
+    font-family: 'Arial', sans-serif;
+    font-size: 23px !important;
+    color: #333 !important;
+    letter-spacing: 1px;
+    white-space: nowrap; /* Sa nu se rupa textul pe doua randuri */
+}
